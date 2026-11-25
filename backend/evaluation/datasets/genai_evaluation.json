@@ -1,0 +1,12 @@
+[
+  {
+    "question": "What is the purpose of clinical trial monitoring?",
+    "reference_answer": "Clinical trial monitoring ensures participant safety, protocol compliance, and data integrity.",
+    "category": "domain_knowledge"
+  },
+  {
+    "question": "What should be checked during a monitoring visit?",
+    "reference_answer": "Review informed consent, source documents, protocol compliance, adverse events, and investigational product accountability.",
+    "category": "process_knowledge"
+  }
+]

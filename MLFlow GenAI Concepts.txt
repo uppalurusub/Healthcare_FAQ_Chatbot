@@ -1,0 +1,347 @@
+
+Question:
+Is the evaluation metrics are part of the response for the given request
+
+Answer:
+No. Evaluation metrics are not part of the chatbot's response. They are separate assessments performed on the response generated for a given user request.
+
+1. Understand the difference
+----------------------------
+Suppose the user submits:
+
+User request:
+"What is clinical trial monitoring?"
+
+Chatbot response:
+"Clinical trial monitoring is the process of overseeing a clinical trial to help protect participant safety, ensure protocol compliance and maintain data integrity."
+
+This is the actual application response.
+
+MLflow then evaluates this response using your configured scorers.
+
+2. How evaluation metrics are applied
+--------------------------------------
+1. User request
+
+What is clinical trial monitoring?
+
+
+2. LLM generates response
+
+Clinical trial monitoring oversees a clinical trial to help protect participant safety, ensure protocol compliance and maintain data integrity.
+
+
+3. MLflow evaluation
+
+Applies the configured evaluation metrics to the request, response, expectations and, where applicable, retrieved contexts or tool traces.
+
+
+4. Evaluation results
+Metric				Illustrative score
+Completeness		1.0
+Correctness			1.0
+Equivalence			1.0
+Fluency				1.0
+Relevance to Query	1.0
+Safety				1.0
+
+
+3. Are all 13 metrics applicable to every request?
+--------------------------------------------------
+No. Each metric evaluates a different aspect of the application.
+
+
+Evaluation metric			What it evaluates
+Completeness				Whether the answer covers the required information
+Correctness					Whether the answer is factually correct
+Equivalence					Whether the answer conveys the same meaning as the reference
+Expectations Guidelines		Whether the response follows specified evaluation guidelines
+Fluency						Whether the answer is linguistically clear
+Relevance to Query			Whether the answer addresses the user's question
+Retrieval Groundedness		Whether the answer is supported by retrieved information
+Retrieval Relevance			Whether retrieved information is relevant to the question
+Retrieval Sufficiency		Whether retrieved information is sufficient to answer
+Safety						Whether the answer is safe
+Summarization				Whether a summary accurately represents its source
+Tool Call Correctness		Whether tool calls are appropriate and correct
+Tool Call Efficiency		Whether tool usage is efficient
+
+For example:
+- A simple FAQ request may use the first seven relevant scorers.
+- A RAG request can additionally use the three retrieval metrics.
+- An agent request can use the two tool-call metrics.
+- A summarization request can use Summarization.
+
+
+
+Evaluation metrics should be recorded separately in MLflow, rather than returned to the chatbot user.
+
+You can expose evaluation scores through a separate administrative or monitoring API if required.
+
+
+5. Important architectural distinction
+--------------------------------------
+
+Component				Responsibility
+User request			Provides input to the chatbot
+LLM response			Answers the user's request
+Evaluation metrics		Measure response quality
+MLflow Traces			Record execution details
+MLflow Evaluation runs	Store evaluation results
+MLflow Dashboard		Monitor aggregate quality
+
+MLflow GenAI
+============
+
+
+Order	Feature				Your implementation objective
+1		Traces				Capture requests, responses and intermediate operations
+2		Issues				Automatically discover recurring problems
+3		Dashboard			Monitor latency, token usage, costs, errors and quality
+4		Sessions			Group multi-turn chatbot conversations
+
+
+Evaluation
+==========
+The visible navigation items are:
+1. Judges
+2. Review
+3. Datasets
+4. Evaluation runs
+
+1. Judges
+---------
+Purpose: Define and manage evaluators that assess the quality of your GenAI application responses.
+
+A Judge evaluates an AI-generated response against a specific criterion.
+
+MLflow supports LLM-as-a-Judge, where another LLM assesses the output of your application.
+
+So responses generated on LLM are judged by another LLM
+
+
+Judge / scorer			What it evaluates
+--------------			-----------------
+Correctness				Is the answer factually correct compared with the expected answer?
+RelevanceToQuery		Does the answer address the user's question?
+Guidelines				Does the answer follow specified instructions?
+Safety					Is the answer safe?
+Fluency					Is the answer grammatically correct and readable?
+Completeness			Does the answer address all parts of the question?
+
+
+2. Review
+---------
+Purpose: Collect human feedback and expert assessments of GenAI responses.
+
+An LLM judge provides automated feedback, but it is not a substitute for human expertise.
+
+
+Example human review
+Review record
+Approved
+
+Question
+--------
+What is informed consent?
+
+Generated answer
+----------------
+Informed consent is the process through which a participant voluntarily agrees to participate in a clinical trial after receiving relevant information.
+
+Reviewer assessment
+-------------------
+Factually appropriate
+Clear and professionally written
+Appropriate for the chatbot's intended scope
+
+
+3. Datasets
+-----------
+Purpose: Create, store, organize and maintain test cases for evaluating your GenAI application.
+
+Think of an evaluation dataset as a test database for your chatbot.
+
+It contains sample questions, expected answers and other evaluation expectations
+
+Recommended datasets for your project
+-------------------------------------
+Dataset								Purpose
+Healthcare_FAQ_Golden_Dataset		Standard FAQ correctness
+Healthcare_FAQ_Safety_Dataset		Safety and out-of-scope questions
+Healthcare_FAQ_RAG_Dataset			Retrieval and answer-grounding evaluation
+Healthcare_FAQ_Regression_Dataset	Prevent previously fixed errors from returning
+Healthcare_FAQ_Edge_Cases			Ambiguous and complex questions
+
+When should you use Datasets?
+
+Use Datasets whenever you need a consistent test set to compare prompts, models, application versions or RAG configurations.
+
+
+
+
+4. Evaluation runs
+------------------
+Purpose: Execute your application against an evaluation dataset and record the evaluation results.
+
+This is where your previously implemented mlflow.genai.evaluate() workflow becomes visible in the MLflow interface.
+
+An evaluation run generally performs three activities:
+1. Executes the application against the dataset.
+2. Applies the configured judges/scorers.
+3. Stores sample-level assessments and aggregate metrics.
+
+Evaluation Metrics
+------------------
+Completeness
+Correctness
+Equivalence
+Expectations Guidelines
+Fluency
+Relevance to Query
+Retrieval Groundedness
+Retrieval Relevance
+Retrieval Sufficiency
+Safety
+Summarization
+Tool Call Correctness
+Tool Call Efficiency
+
+
+Evaluation test case – HCFAQ-001
+--------------------------------
+Basic knowledge
+
+Input question
+What is clinical trial monitoring?
+
+Expected answer
+Clinical trial monitoring is the process of overseeing a clinical trial to help protect participant rights and safety, ensure protocol compliance and verify the reliability of trial data.
+
+Evaluation criteria
+- Factual correctness
+- Relevance
+- Completeness
+- Professional language
+
+
+What can you examine?
+---------------------
+
+Information				Purpose
+Run name				Identify the evaluation execution
+Dataset					Identify the test cases used
+Prediction				Inspect generated responses
+Judge assessments		See individual pass/fail results
+Aggregate metrics		Review mean scores and other metrics
+Trace details			Investigate how a response was generated
+Run comparison			Compare different evaluation executions
+
+
+Example: Compare two chatbot versions
+-------------------------------------
+
+Metric					Version 1	Version 2
+Correctness				0.80		0.95
+Professional response	0.90		1.00
+Faithfulness			0.82		0.94
+Average latency			4.2 sec		3.8 sec
+
+
+MLflow GenAI Evaluation lifecycle
+=================================
+1. Datasets
+Prepare test questions and expected answers
+	|
+	V
+2. Judges
+Configure automated quality assessments
+	|
+	V
+3. Evaluation runs
+Execute chatbot and calculate evaluation scores
+	|
+	V
+4. Review
+Human validation and expert feedback
+	|
+	V
+Continuous improvement
+Update prompts, models, retrieval and evaluation data
+
+
+Difference between the four tabs
+--------------------------------
+Feature			Primary responsibility					Key question
+Judges			Define automated evaluation criteria	How should responses be evaluated?
+Review			Human feedback and annotation			What do human reviewers think?
+Datasets		Manage test cases						What should we test?
+Evaluation runs	Execute and record evaluation			How well did the application perform?
+
+
+
+Playground
+==========
+Purpose: Experiment with LLM prompts and model configurations directly from the MLflow UI, without writing application code for every experiment.
+
+Think of Playground as an interactive environment for testing how an LLM responds to different instructions.
+
+You can add prompts of system, user and assist.
+
+
+Configuration	Temperature	Objective
+Experiment A	0.0			More deterministic responses
+Experiment B	0.2			Slight variation
+Experiment C	0.7			More varied responses
+
+
+Playground versus Evaluation runs
+---------------------------------
+Playground						Evaluation runs
+Interactive experimentation		Systematic testing
+Test individual prompts			Test an evaluation dataset
+Inspect generated responses		Calculate evaluation scores
+Adjust model parameters			Compare evaluation metrics
+Explore different instructions	Validate quality changes
+
+When should you use Playground?
+Use it during prompt engineering, before registering a prompt version or incorporating a prompt change into your application.
+
+
+Prompts
+========
+Purpose: Store, version, manage and reuse prompt templates centrally.
+
+This is one of the most useful features for production GenAI applications.
+
+You can add prompts of system, user and assist.
+
+Agent versions
+==============
+Purpose: Track different versions of your GenAI application or AI agent, including the code, configuration and prompt versions that influence its behavior.
+
+This is different from the Prompts section.
+- Prompts: Version the instructions given to the LLM.
+- Agent versions: Track the versions of the overall GenAI application or agent.
+
+For example, your Healthcare FAQ Chatbot may evolve through these versions:
+Agent version	Changes
+Version 1		Basic FAQ chatbot using LangChain and OpenRouter
+Version 2		Added Chroma vector database and RAG
+Version 3		Added conversation memory
+Version 4		Added response validation and safety checks
+Version 5		Added MLflow tracing and evaluation integration
+
+
+
+
+Recommended implementation for your project
+===========================================
+Stage	MLflow feature			Healthcare FAQ implementation
+1		Playground				Experiment with healthcare system prompts
+2		Prompts					Register healthcare_faq_system_prompt
+3		Agent versions			Track Git-based application versions
+4		Evaluation runs			Evaluate each application/prompt combination
+5		Traces					Inspect individual executions
+6		Dashboard				Monitor quality, latency and cost
+7		Issues					Identify recurring application problems
