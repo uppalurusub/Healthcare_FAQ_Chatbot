@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from app.config.settings import settings,configure_mlflow_tracing
+from app.config.settings import settings
 logger = settings.get_logger()
 
 from app.routers.healthcare_router import router
@@ -10,7 +10,7 @@ async def lifespan(app: FastAPI):
 
     logger.info("Starting Healthcare FAQ Chatbot")
 
-    configure_mlflow_tracing()
+    
 
     yield
 
