@@ -49,6 +49,9 @@ os.makedirs(VECTOR_DB_PATH, exist_ok=True)
 LOG_DIR = PROJECT_ROOT / "logs"
 os.makedirs(LOG_DIR, exist_ok=True)
 
+REPORTS_DIR = PROJECT_ROOT / "reports"
+os.makedirs(REPORTS_DIR, exist_ok=True)
+
 
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL")
 PROTOCOL_DOCUMENT_PATH = DATA_DIR
@@ -66,6 +69,7 @@ class Settings:
     chunk_size: int = CHUNK_SIZE
     chunk_overlap: int = CHUNK_OVERLAP
     top_k: int = TOP_K
+    reports_dir: str = REPORTS_DIR
 
     def get_logger(self, name: str = __name__):
         return logger.bind(module=name)
