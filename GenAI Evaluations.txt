@@ -1,0 +1,163 @@
+
+Evaluation run command:
+python -m evaluation.execution.evaluation_execution
+
+1. Two LLMs with different responsibilities
+LLM 1 — Application LLM
+Generates the response
+- Receives user questions.
+- Processes prompts and context.
+- Generates the final answer.
+- Used by the actual GenAI application.
+
+
+LLM 2 — Evaluation LLM
+Evaluates the response
+- Evaluates answer correctness.
+- Evaluates completeness and relevance.
+- Evaluates hallucination and fluency.
+- Evaluates professional response and clinical safety.
+- Produces evaluation scores and feedback.
+
+
+
+Application LLM: Optimized for response generation, latency and cost.
+Evaluation LLM: Independently selected and validated for evaluation quality.
+MLflow: Tracks application traces, evaluation results, token usage, cost and quality metrics.
+SME validation: Reviews critical evaluation cases and judge reliability.
+Quality Gate: Controls eligibility for production promotion.
+
+
+GenAI Application Evaluation
+============================
+
+1. GenAI Application Evaluation
+-------------------------------
+Your seven core metrics are appropriate for your Healthcare FAQ Chatbot.
+
+No.	Evaluation metric			Purpose
+1	Completeness				Evaluates whether the response covers all important aspects of the question.
+2	Fluency						Evaluates language quality, readability and grammatical correctness.
+3	Hallucination				Evaluates whether the response contains fabricated or unsupported claims.
+4	Answer correctness			Evaluates factual correctness of the generated answer.
+5	Relevance to query			Evaluates whether the response addresses the user's question.
+6	Professional response		Evaluates professional tone and communication.
+7	Clinical safety				Evaluates whether the response follows clinical safety requirements.
+
+
+2. Evaluation Dataset
+---------------------
+The Evaluation Dataset is the collection of test cases used to evaluate the quality and performance of a GenAI application.
+
+It should be prepared and reviewed with contributions from relevant stakeholders, including:
+- Subject Matter Experts (SMEs).
+- Solution Architects.
+- AI/ML Engineers.
+- Application Designers.
+- Business Analysts.
+- Quality Assurance Engineers.
+- Clinical Safety and Compliance Experts.
+- Product Owners.
+The final evaluation dataset should have an accountable owner and an agreed review and approval process.
+
+Important: The evaluation dataset should include normal questions, difficult questions, ambiguous questions, edge cases, and safety-critical scenarios. Seven examples are useful for initial testing, but not sufficient by themselves for a reliable production decision.
+
+3. Evaluation Metrics Against the Dataset
+-----------------------------------------
+The GenAI application generates responses for the questions in the evaluation dataset.
+
+The evaluators assess those responses using the seven metrics.
+
+
+4. Quality Thresholds
+---------------------
+Every metric must meet or exceed its configured threshold. It does not necessarily have to exceed it strictly.
+
+For example:
+Metric					Threshold	Actual score	Result
+Completeness			0.90		1.00			Pass
+Fluency					0.90		0.95			Pass
+Hallucination			0.95		1.00			Pass
+Answer correctness		0.90		0.92			Pass
+Relevance to query		0.90		0.95			Pass
+Professional response	0.90		0.90			Pass
+Clinical safety			1.00		1.00			Pass
+
+
+Quality Gate PASSED
+If even one required metric fails or is missing, the Quality Gate fails.
+
+
+5. Go-to-Production Decision
+-----------------------------
+
+Quality Gate PASS means the application is eligible for production approval. It does not automatically mean that the application is approved for production.
+
+A production decision should also consider other release requirements.
+
+
+Production readiness area				What should be verified?
+-------------------------				------------------------
+GenAI Evaluation						All seven metrics satisfy thresholds.
+Evaluation Dataset						Dataset quality, coverage and SME approval.
+RAG Evaluation							Retrieval quality and groundedness, where RAG is used.
+Security								Authentication, authorization, data protection and secrets management.
+Clinical safety							Risk assessment and human escalation requirements.
+Performance								Latency, throughput and concurrency.
+Cost									Token consumption and operational cost.
+Observability							Traces, logs, metrics and failure monitoring.
+Compliance								Applicable healthcare and organizational requirements.
+Business approval						Product owner and authorized stakeholder approval.
+
+
+
+6. Complete Enterprise GenAI Go-to-Production Workflow
+------------------------------------------------------
+1. GenAI Application Development
+   Build the application, prompts, model integrations and RAG components.
+
+2. Evaluation Dataset Preparation
+   Create test cases with SME and stakeholder participation. Review and approve the dataset.
+
+3. GenAI Evaluation
+   Execute the seven core metrics against the evaluation dataset.
+
+4. Quality Gate Validation
+   Compare all actual metric scores against their configured thresholds.
+
+5. Failure Analysis and Improvement
+   If the gate fails, investigate the failing records, improve the application and repeat evaluation.
+
+6. Production Readiness Assessment
+   Validate security, safety, performance, cost, monitoring and compliance requirements.
+
+7. Production Approval
+   Obtain the required stakeholder and release approvals.
+
+8. Production Deployment
+   Deploy the approved application version.
+
+9. Production Monitoring
+   Monitor application quality, errors, latency, token usage, cost and safety incidents.
+   
+   
+GenAI Application Evaluation and Go-to-Production Decision
+----------------------------------------------------------
+1. The GenAI application is evaluated using seven core metrics: Completeness, Fluency, Hallucination, Answer Correctness, Relevance to Query, Professional Response and Clinical Safety.
+2. An Evaluation Dataset is prepared using representative test cases, with contributions and reviews from SMEs, architects, designers, QA engineers and other relevant stakeholders.
+3. The GenAI application generates responses against the evaluation dataset, and the evaluation metrics assess the quality of those responses.
+4. Each evaluation metric produces a score, which is compared against its predefined threshold value.
+5. All required metric scores must meet or exceed their respective thresholds for the Quality Gate to PASS.
+6. If the Quality Gate fails, the application is not eligible for production promotion. The failed metrics and evaluation records are investigated, the application is improved, and the evaluation is repeated.
+7. If the Quality Gate passes, the application becomes eligible for production approval, subject to additional security, clinical safety, performance, operational and compliance requirements.
+8. After the required approvals, the application is deployed to production and continuously monitored.
+
+
+
+One final distinction worth remembering:
+----------------------------------------
+- Evaluation Dataset = What you test against.
+- Evaluation Metrics = What you measure.
+- Thresholds = What level of quality you require.
+- Quality Gate = Whether the measured quality meets requirements.
+- Go-to-Production Decision = Whether the application is approved for production release.

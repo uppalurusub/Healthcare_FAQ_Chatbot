@@ -16,6 +16,8 @@ from loguru import logger
 
 from app.config.settings import settings
 from evaluation.metrics.cost_metrics import build_cost_metrics
+import mlflow
+
 
 load_dotenv()
 
@@ -70,6 +72,8 @@ def get_prediction_costs():
     """Return a snapshot of collected prediction costs."""
     with _prediction_cost_lock:
         return list(_prediction_cost_records)
+
+
 
 
 def predict_fn(question: str) -> str:
